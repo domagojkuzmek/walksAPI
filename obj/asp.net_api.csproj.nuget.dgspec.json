@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj": {}
+    "C:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj": {}
   },
   "projects": {
-    "c:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj": {
+    "C:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj",
+        "projectUniqueName": "C:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj",
         "projectName": "asp.net_api",
-        "projectPath": "c:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj",
+        "projectPath": "C:\\Users\\domag\\Desktop\\asp.net_api\\asp.net_api.csproj",
         "packagesPath": "C:\\Users\\domag\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\domag\\Desktop\\asp.net_api\\obj\\",
+        "outputPath": "C:\\Users\\domag\\Desktop\\asp.net_api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\domag\\AppData\\Roaming\\NuGet\\NuGet.Config"

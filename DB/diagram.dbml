@@ -1,0 +1,29 @@
+Project Walks {
+    db_type: 'PostgreSQL'
+    note: 'Walks databse schema'
+}
+
+Table walks {
+    id GUID [ primary key ]
+    name string [ not null ]
+    description string [ not null ]
+    length_in_km double [ not null ]
+    walk_image_url string
+    region_id GUID [ not null ]
+    difficulty_id GUID [ not null ]
+}
+
+Table regions {
+    id GUID [ not null ]
+    code string [ not null ]
+    name string [ not null ]
+    region_image_url string [ not null ]
+}
+
+Table difficulty {
+    id GUID [ not null ]
+    name string [ not null ]
+}
+
+ref: regions.id < walks.id
+ref: walks.id - difficulty.id
