@@ -1,6 +1,7 @@
 using asp.net_api.Data;
 using Microsoft.AspNetCore.Mvc;
 using asp.net_api.Models;
+using asp.net_api.Models.Domain;
 
 namespace asp.net_api.Controllers;
 
@@ -14,7 +15,6 @@ public class RegionsController : ControllerBase
     {
         this.dbContext = dbContext;
     }
-
 
     // GET ALL REGIONS
     [HttpGet]
@@ -37,11 +37,7 @@ public class RegionsController : ControllerBase
                 }
             );
         }
-
         return Ok(regionsDtoList);
-
-
-
     }
 
     // GET SINGLE REGION
@@ -65,5 +61,21 @@ public class RegionsController : ControllerBase
         };
 
         return Ok(regionDtoSingle);
+    }
+
+    [HttpPost]
+    public IActionResult Create([FromBody] AddRegionRequestDto regionRequestDto)
+    {
+        var regionDomainModel = new Regions
+        {
+            Code = regionRequestDto.Code,
+            Name = regionRequestDto.Name,
+            RegionImageUrl = regionRequestDto.RegionImageUrl
+        };
+
+        dbContext.Regions.Add(regionDomainModel);
+        dbContext.SaveChangesAsync();
+
+        return Ok();
     }
 }
