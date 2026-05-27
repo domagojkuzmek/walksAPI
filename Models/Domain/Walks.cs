@@ -11,7 +11,7 @@ public class Walks
     public Guid RegionId { get; set; }
 
     // Navigation properties
-    public required Difficullty Difficullty { get; set; }
+    public required Difficulty Difficullty { get; set; }
     public required Regions Regions { get; set; }
 
 }

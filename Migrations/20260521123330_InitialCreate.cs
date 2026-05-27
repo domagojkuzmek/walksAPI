@@ -48,15 +48,14 @@ namespace asp.net_api.Migrations
                     WalkImageUrl = table.Column<string>(type: "text", nullable: false),
                     DifficultyId = table.Column<Guid>(type: "uuid", nullable: false),
                     RegionId = table.Column<Guid>(type: "uuid", nullable: false),
-                    DifficulltyId = table.Column<Guid>(type: "uuid", nullable: false),
                     RegionsId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Walks", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Walks_Difficulties_DifficulltyId",
-                        column: x => x.DifficulltyId,
+                        name: "FK_Walks_Difficulties_DifficultyId",
+                        column: x => x.DifficultyId,
                         principalTable: "Difficulties",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -69,9 +68,9 @@ namespace asp.net_api.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Walks_DifficulltyId",
+                name: "IX_Walks_DifficultyId",
                 table: "Walks",
-                column: "DifficulltyId");
+                column: "DifficultyId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Walks_RegionsId",

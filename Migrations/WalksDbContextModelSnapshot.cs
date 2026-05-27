@@ -22,7 +22,7 @@ namespace asp.net_api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("asp.net_api.Models.Domain.Difficullty", b =>
+            modelBuilder.Entity("asp.net_api.Models.Domain.Difficulty", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -69,9 +69,6 @@ namespace asp.net_api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("DifficulltyId")
-                        .HasColumnType("uuid");
-
                     b.Property<Guid>("DifficultyId")
                         .HasColumnType("uuid");
 
@@ -94,7 +91,7 @@ namespace asp.net_api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DifficulltyId");
+                    b.HasIndex("DifficultyId");
 
                     b.HasIndex("RegionsId");
 
@@ -103,9 +100,9 @@ namespace asp.net_api.Migrations
 
             modelBuilder.Entity("asp.net_api.Models.Domain.Walks", b =>
                 {
-                    b.HasOne("asp.net_api.Models.Domain.Difficullty", "Difficullty")
+                    b.HasOne("asp.net_api.Models.Domain.Difficulty", "Difficullty")
                         .WithMany()
-                        .HasForeignKey("DifficulltyId")
+                        .HasForeignKey("DifficultyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
