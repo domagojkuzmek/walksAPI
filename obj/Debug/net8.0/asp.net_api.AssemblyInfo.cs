@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("asp.net_api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6312cce72f2c43d474d265961b6fd5d63f75a9df")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c315b87a6d7be5ff984bd6dedd5930319dcd215")]
 [assembly: System.Reflection.AssemblyProductAttribute("asp.net_api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("asp.net_api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

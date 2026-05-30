@@ -2,6 +2,7 @@ using asp.net_api.Data;
 using Microsoft.AspNetCore.Mvc;
 using asp.net_api.Models;
 using asp.net_api.Models.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace asp.net_api.Controllers;
 
@@ -18,9 +19,9 @@ public class RegionsController : ControllerBase
 
     // GET ALL REGIONS
     [HttpGet]
-    public IActionResult GetAll()
+    public async Task<IActionResult> GetAll()
     {
-        var regionsList = dbContext.Regions.ToList();
+        var regionsList = await dbContext.Regions.ToListAsync();
 
         var regionsDtoList = new List<RegionsDTO>();
 
@@ -43,9 +44,9 @@ public class RegionsController : ControllerBase
     // GET SINGLE REGION
     [HttpGet]
     [Route("{Id}")]
-    public IActionResult GetByID(Guid Id)
+    public async Task<IActionResult> GetByID(Guid Id)
     {
-        var region = dbContext.Regions.Find(Id);
+        var region = await dbContext.Regions.FindAsync(Id);
 
         if (region == null)
         {
@@ -64,7 +65,7 @@ public class RegionsController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create([FromBody] AddRegionRequestDto regionRequestDto)
+    public async Task<IActionResult> Create([FromBody] AddRegionRequestDto regionRequestDto)
     {
         var regionDomainModel = new Regions
         {
@@ -73,9 +74,49 @@ public class RegionsController : ControllerBase
             RegionImageUrl = regionRequestDto.RegionImageUrl
         };
 
-        dbContext.Regions.Add(regionDomainModel);
-        dbContext.SaveChangesAsync();
+        await dbContext.Regions.AddAsync(regionDomainModel);
+        await dbContext.SaveChangesAsync();
 
         return Ok();
+    }
+
+    [HttpPut]
+    [Route("{Id}")]
+    public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateRegionRequestDto updateRegionRequest)
+
+    {
+        var regionToUpdate = await dbContext.Regions.FindAsync(id);
+
+        if (regionToUpdate == null)
+        {
+            return NotFound();
+        }
+
+        regionToUpdate.Code = updateRegionRequest.Code;
+        regionToUpdate.Name = updateRegionRequest.Name;
+        regionToUpdate.RegionImageUrl = updateRegionRequest.RegionImageUrl;
+
+        await dbContext.SaveChangesAsync();
+
+        return Ok();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(Guid id)
+    {
+        var regionToDelete = await dbContext.Regions.FindAsync(id);
+
+        if (regionToDelete == null)
+        {
+            return NotFound();
+        }
+
+        await dbContext.Regions
+        .Where(r => r.Id == id)
+        .ExecuteDeleteAsync();
+
+        await dbContext.SaveChangesAsync();
+
+        return NoContent();
     }
 }
